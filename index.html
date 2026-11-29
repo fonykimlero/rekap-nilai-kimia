@@ -597,21 +597,22 @@ function doPost(e) {
             driveConfig: {
                 folderName: 'Kimia-SMANJA-2627',
                 scriptUrl: 'https://script.google.com/macros/s/AKfycbw-ZW4fCfzV-xobIfcfkxwVTTr4XuubEBv227l8wwAeKOO0LYF6V12vA4Uhv8hKZJO5/exec',
-                sheetLinkKelas10: '', // Tempelkan link Google Sheets Kelas 10 di sini agar permanen untuk semua siswa
-                sheetLinkKelas11: ''  // Tempelkan link Google Sheets Kelas 11 di sini agar permanen untuk semua siswa
+                // TEMPELKAN LINK GOOGLE SHEETS ANDA DI BAWAH INI:
+                sheetLinkKelas10: 'https://docs.google.com/spreadsheets/d/GANTI_DENGAN_ID_SHEET_KELAS_10/edit?usp=sharing',
+                sheetLinkKelas11: 'https://docs.google.com/spreadsheets/d/GANTI_DENGAN_ID_SHEET_KELAS_11/edit?usp=sharing'
             },
             stream: null
         };
 
-        // Load saved settings from LocalStorage if available
+        // Load saved settings from LocalStorage (hanya menimpa jika isinya tidak kosong)
         try {
             const localSaved = localStorage.getItem('smanja_kimia_config');
             if (localSaved) {
                 const parsed = JSON.parse(localSaved);
-                state.driveConfig = { 
-                    ...state.driveConfig, 
-                    ...parsed
-                };
+                if (parsed.folderName && parsed.folderName.trim() !== '') state.driveConfig.folderName = parsed.folderName;
+                if (parsed.scriptUrl && parsed.scriptUrl.trim() !== '') state.driveConfig.scriptUrl = parsed.scriptUrl;
+                if (parsed.sheetLinkKelas10 && parsed.sheetLinkKelas10.trim() !== '') state.driveConfig.sheetLinkKelas10 = parsed.sheetLinkKelas10;
+                if (parsed.sheetLinkKelas11 && parsed.sheetLinkKelas11.trim() !== '') state.driveConfig.sheetLinkKelas11 = parsed.sheetLinkKelas11;
             }
         } catch(e) {}
 
